@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Lane Detection</title>
+    <style>
+        /* ---- Global Styles ---- */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        h1 {
+            font-size: 2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 25px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            text-align: center;
+        }
+
+        button, input[type="file"] {
+            margin: 10px 0;
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: none;
+            font-size: 16px;
+            width: 100%;
+        }
+
+        button {
+            background-color: #ff6bcb;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ff4fa3;
+            transform: scale(1.05);
+        }
+
+        input[type="file"] {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        video {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+    </style>
+</head>
+<body>
+    <h1>🚗 Smart Lane Detection</h1>
+
+    <div class="container">
+        <h3>📸 Live Camera</h3>
+        <video id="camera" autoplay playsinline></video>
+        <br>
+
+        <h3>🎞️ Or Upload Video</h3>
+        <form action="/upload" method="POST" enctype="multipart/form-data">
+            <input type="file" name="video" accept="video/*" required>
+            <button type="submit">Process Video</button>
+        </form>
+
+        <p>Click the button above to start lane detection on your uploaded video or camera feed.</p>
+    </div>
+
+    <footer>
+        Made with ❤️ using Flask + OpenCV
+    </footer>
+
+    <script>
+        // Request camera access (works on mobile & desktop)
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                document.getElementById('camera').srcObject = stream;
+            })
+            .catch(err => {
+                console.log("Camera access error:", err);
+                alert("Camera not accessible. Please allow camera permissions or upload a video.");
+            });
+    </script>
+</body>
+</html>
